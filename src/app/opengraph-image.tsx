@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'HASEEB.AI — Muhammad Haseeb | AI / ML Engineer & Full-Stack Developer';
+export const alt = 'HASEEB.AI — Muhammad Haseeb | AI / Machine Learning Engineer';
 export const size = {
   width: 1200,
   height: 630,
@@ -15,10 +15,10 @@ export default function OpenGraphImage() {
         style={{
           width: '100%',
           height: '100%',
-          backgroundColor: '#090B10',
+          backgroundColor: '#060913',
           backgroundImage:
-            'radial-gradient(circle at 86% 88%, rgba(255, 77, 26, 0.42) 0%, rgba(255, 140, 55, 0.14) 26%, transparent 55%), radial-gradient(circle at 16% 18%, rgba(59, 130, 246, 0.28) 0%, transparent 48%)',
-          color: '#F5F3EE',
+            'radial-gradient(circle at 18% 18%, rgba(139, 92, 246, 0.34) 0%, transparent 48%), radial-gradient(circle at 84% 22%, rgba(6, 182, 212, 0.28) 0%, transparent 46%), radial-gradient(circle at 52% 90%, rgba(59, 130, 246, 0.26) 0%, transparent 50%)',
+          color: '#F8FAFC',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -31,48 +31,28 @@ export default function OpenGraphImage() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            fontSize: 20,
-            letterSpacing: '0.14em',
+            fontSize: 22,
+            letterSpacing: '0.12em',
             color: '#94A3B8',
           }}
         >
-          <span style={{ color: '#F5F3EE', fontWeight: 800 }}>HASEEB®</span>
-          <span style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: 999,
-                backgroundColor: '#4ADE80',
-                display: 'inline-block',
-              }}
-            />
-            AVAILABLE FOR AI / ML ROLES &amp; BUILDS
-          </span>
+          <span style={{ color: '#F8FAFC', fontWeight: 800 }}>HASEEB.AI</span>
+          <span>AI / MACHINE LEARNING ENGINEER · PAKISTAN</span>
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div
             style={{
-              fontSize: 108,
-              fontWeight: 900,
-              lineHeight: 0.9,
-              letterSpacing: '-0.05em',
-              display: 'flex',
+              fontSize: 74,
+              fontWeight: 800,
+              lineHeight: 1.05,
+              letterSpacing: '-0.03em',
             }}
           >
-            HASEEB<span style={{ color: '#60A5FA' }}>.</span>
-            <span style={{ color: '#FF4D1A' }}>AI</span>
+            Building Intelligent AI Systems &amp; GenAI Applications.
           </div>
-          <div
-            style={{
-              fontSize: 30,
-              fontWeight: 700,
-              color: '#E2E8F0',
-              letterSpacing: '0.03em',
-            }}
-          >
-            MUHAMMAD HASEEB — AI / ML ENGINEER &amp; FULL-STACK DEVELOPER
+          <div style={{ fontSize: 26, color: '#CBD5E1' }}>
+            Muhammad Haseeb — LLMs · RAG · NLP · FastAPI · Machine Learning
           </div>
         </div>
 
@@ -81,14 +61,14 @@ export default function OpenGraphImage() {
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
-            borderTop: '1px solid rgba(148,163,184,0.2)',
-            paddingTop: 28,
-            fontSize: 22,
+            borderTop: '1px solid rgba(148,163,184,0.22)',
+            paddingTop: 26,
+            fontSize: 20,
             color: '#94A3B8',
           }}
         >
-          <span>40% LOWER LATENCY · 10× API SCALE · RAG &amp; LLMS</span>
-          <span style={{ color: '#F5F3EE', fontWeight: 700 }}>LAHORE, PK · WORLDWIDE</span>
+          <span>Shopora AI · ResuMind AI · ResearchMind AI · NexLead AI · HireVision AI</span>
+          <span style={{ color: '#38BDF8', fontWeight: 700 }}>BS AI · CGPA 3.72</span>
         </div>
       </div>
     ),

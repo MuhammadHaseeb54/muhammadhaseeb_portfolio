@@ -1,6 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#090B10" />
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="rgba(96,165,250,0.35)" stroke-width="2" />
-  <path d="M16 17H24.5V28.5H36.5V17H45V47H36.5V35.5H24.5V47H16V17Z" fill="#F5F3EE" />
-  <circle cx="50.5" cy="43.5" r="4.5" fill="#FF4D1A" />
+  <defs>
+    <linearGradient id="auroraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#060913" />
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="url(#auroraGrad)" stroke-width="2.2" />
+  <path d="M16 17H24.5V28.5H36.5V17H45V47H36.5V35.5H24.5V47H16V17Z" fill="#F8FAFC" />
+  <circle cx="50.5" cy="43.5" r="4.5" fill="url(#auroraGrad)" />
 </svg>

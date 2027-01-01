@@ -1,97 +1,61 @@
-export interface ProjectCaseStudy {
-  problem: string;
-  architecture: string[];
-  decisions: string[];
-  impactStats: {
-    label: string;
-    value: string;
-  }[];
-}
-
 export interface ProjectItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  categories: string[];
-  tags: string[];
-  accent: string;
-  accentSecondary: string;
-  layout:
-    | 'wide-left'
-    | 'compact-right'
-    | 'full-offset'
-    | 'wide-center'
-    | 'compact-left'
-    | 'wide-right';
-  mockupType: 'resume' | 'sales' | 'rag' | 'erp' | 'paper' | 'sentiment';
-  screenshotPath?: string;
-  metric: string;
-  liveUrl?: string;
-  githubUrl: string;
-  caseStudy: ProjectCaseStudy;
-}
-
-export interface ServiceItem {
-  id: string;
-  title: string;
-  subLeft: string[];
-  subRight: string[];
-  cards: {
-    label: string;
-    tag: string;
-    metric: string;
-    accent: string;
-    position: 'top-left' | 'bottom-left' | 'mid-right' | 'bottom-center';
-  }[];
-}
-
-export interface AwardItem {
-  org: string;
-  title: string;
+  slug: string;
+  name: string;
   category: string;
-  highlight: string;
-  gradient: string;
+  shortDescription: string;
+  overview: string;
+  problemStatement: string;
+  proposedSolution: string;
+  keyFeatures: string[];
+  technologies: string[];
+  workflow: string[];
+  liveDemoUrl?: string;
+  githubUrl?: string;
+  screenshot?: string;
+  accentFrom: string;
+  accentTo: string;
+  featuredSpan?: 'wide' | 'normal';
 }
 
-export interface TimelineColumn {
+export interface AdditionalLiveDemo {
+  name: string;
+  liveDemoUrl: string;
+  tag: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
   period: string;
-  items: {
-    role: string;
-    org: string;
-  }[];
+  type: string;
+  summary: string;
+  highlights: string[];
 }
 
-export interface ImpactHighlightItem {
-  quote: string;
-  metricBadge: string;
-  context: string;
-  organization: string;
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  location: string;
+  period: string;
+  cgpa: string;
+  focusAreas: string[];
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
   year: string;
-  initials: string;
-  side: 'left' | 'right';
 }
 
-export interface ProcessPillar {
-  step: string;
-  name: string;
-  headline: string;
-  subtitle: string;
-  features: string[];
+export interface AchievementItem {
+  title: string;
+  year: string;
 }
 
-export interface PricingTier {
-  name: string;
-  subtitle: string;
-  price: string;
-  cadence: string;
-  features: string[];
-}
-
-export interface FaqItem {
-  number: string;
-  question: string;
-  answer: string;
+export interface SkillCategory {
+  title: string;
+  description: string;
+  items: string[];
 }
 
 export interface KnowledgeChunk {
@@ -102,746 +66,447 @@ export interface KnowledgeChunk {
 }
 
 export const PROFILE = {
-  brand: 'HASEEB',
-  brandSuffix: '.AI',
-  fullName: 'Muhammad Haseeb',
-  role: 'AI / ML ENGINEER & FULL-STACK DEVELOPER',
-  location: 'LAHORE, PK',
+  name: 'Muhammad Haseeb',
+  brand: 'HASEEB.AI',
+  role: 'AI / Machine Learning Engineer',
+  location: 'Pakistan',
+  city: 'Lahore, Pakistan',
   email: 'muhammadhaseebedu4@gmail.com',
   github: 'https://github.com/MuhammadHaseeb54',
-  linkedin: 'https://www.linkedin.com/in/muhammad-haseeb-9b8364326/',
+  linkedin: 'https://www.linkedin.com/in/muhammad-haseeb54',
   cvUrl: '/Muhammad_Haseeb_AI_ML_Resume.pdf',
   portrait: '/images/Profile_pic.png',
-  heroBio:
-    'I build production-grade RAG systems, LLM agents, and fast full-stack AI interfaces that turn complex models into measurable business impact.',
-  aboutBio:
-    'I specialize in Production AI, RAG pipelines, and Full-Stack engineering, bringing algorithmic rigor and clean product architecture to every build with Python, FastAPI, LangChain, FAISS, and Next.js.',
+  headline: 'Building Intelligent AI Systems & GenAI Applications.',
+  heroSupporting:
+    'AI / Machine Learning Engineer based in Pakistan focused on Artificial Intelligence, Machine Learning, Generative AI, LLMs, RAG pipelines, NLP, and production-ready AI applications.',
+  aboutSummary:
+    'I am an AI / Machine Learning Engineer and BS Artificial Intelligence student at Superior University Lahore (CGPA 3.72). I design practical AI applications combining retrieval-augmented generation, NLP, machine learning models, and clean backend APIs.',
+  aboutInterests: [
+    'Retrieval-Augmented Generation (RAG) & semantic vector search',
+    'Large Language Model (LLM) applications & agentic workflows',
+    'Natural Language Processing (NLP) & document summarization',
+    'Applied Machine Learning & Computer Vision pipelines',
+    'FastAPI backends & full-stack AI software architecture',
+  ],
+  developmentApproach: [
+    {
+      title: 'Problem-First System Design',
+      detail:
+        'Start from real user workflows and data constraints before selecting models, retrieval strategies, or frameworks.',
+    },
+    {
+      title: 'Explainable & Grounded AI',
+      detail:
+        'Favor transparent scoring, structured retrieval context, and verifiable outputs over opaque prompt wrappers.',
+    },
+    {
+      title: 'Clean APIs & Maintainable Code',
+      detail:
+        'Pair ML and LLM pipelines with well-structured FastAPI services, relational schemas, and responsive web interfaces.',
+    },
+  ],
+  careerGoals:
+    'I aim to work with engineering-driven teams building practical AI products—spanning LLM applications, RAG architectures, NLP systems, and applied ML services that solve real business and user problems.',
 };
 
-export const SERVICES: ServiceItem[] = [
-  {
-    id: 'ai-llms',
-    title: 'AI & LLMS',
-    subLeft: ['LLM Agents & Workflows', 'Prompt Engineering'],
-    subRight: ['OpenAI & HuggingFace', 'Evaluation Suites'],
-    cards: [
-      {
-        label: 'AI Sales Agent',
-        tag: 'CONVERSATIONAL AI',
-        metric: '24/7 Lead Qualification',
-        accent: '#FF4D1A',
-        position: 'top-left',
-      },
-      {
-        label: 'Prompt Eval',
-        tag: 'BENCHMARKS',
-        metric: '98.4% Grounded',
-        accent: '#2B2B2B',
-        position: 'bottom-left',
-      },
-      {
-        label: 'LLM Orchestrator',
-        tag: 'TOOL CALLING',
-        metric: '< 420ms TTFB',
-        accent: '#1F1F1F',
-        position: 'mid-right',
-      },
-      {
-        label: 'Semantic Matcher',
-        tag: 'EMBEDDINGS',
-        metric: 'ATS + Gap Score',
-        accent: '#F5F5F5',
-        position: 'bottom-center',
-      },
-    ],
-  },
-  {
-    id: 'rag-systems',
-    title: 'RAG SYSTEMS',
-    subLeft: ['Semantic Vector Search', 'Hybrid Retrieval'],
-    subRight: ['FAISS & LangChain', 'Zero Hallucination'],
-    cards: [
-      {
-        label: 'RAG E-Commerce',
-        tag: 'VECTOR SEARCH',
-        metric: 'FAISS + LangChain',
-        accent: '#FF5722',
-        position: 'top-left',
-      },
-      {
-        label: 'Context Chunking',
-        tag: 'INDEXING',
-        metric: '100K+ Docs Indexed',
-        accent: '#232323',
-        position: 'bottom-left',
-      },
-      {
-        label: 'Citation Engine',
-        tag: 'VERIFIED SOURCES',
-        metric: 'Real-Time Grounding',
-        accent: '#1C1C1C',
-        position: 'mid-right',
-      },
-      {
-        label: 'Paper Summarizer',
-        tag: 'TRANSFORMERS',
-        metric: 'Key Insight Extract',
-        accent: '#EAEAEA',
-        position: 'bottom-center',
-      },
-    ],
-  },
-  {
-    id: 'full-stack',
-    title: 'FULL-STACK',
-    subLeft: ['Next.js & React UI', 'FastAPI Backends'],
-    subRight: ['PostgreSQL & Docker', '10× API Scaling'],
-    cards: [
-      {
-        label: 'Enterprise ERP',
-        tag: 'NEXT.JS + NESTJS',
-        metric: 'Workflow Analytics',
-        accent: '#FF4D1A',
-        position: 'top-left',
-      },
-      {
-        label: 'FastAPI Async',
-        tag: 'MICROSERVICES',
-        metric: '10× Concurrency',
-        accent: '#222222',
-        position: 'bottom-left',
-      },
-      {
-        label: 'Live Dashboards',
-        tag: 'TYPESCRIPT',
-        metric: '60fps Telemetry',
-        accent: '#F5F5F5',
-        position: 'mid-right',
-      },
-      {
-        label: 'Dockerized Cloud',
-        tag: 'CI/CD DEPLOY',
-        metric: 'Zero-Downtime',
-        accent: '#1B1B1B',
-        position: 'bottom-center',
-      },
-    ],
-  },
-  {
-    id: 'ml-pipelines',
-    title: 'ML PIPELINES',
-    subLeft: ['Inference Optimization', 'Drift Monitoring'],
-    subRight: ['TensorFlow & Sklearn', 'Explainable AI'],
-    cards: [
-      {
-        label: 'Latency Cut',
-        tag: 'DEVELOPERHUB',
-        metric: '-40% Inference Time',
-        accent: '#FF6B2B',
-        position: 'top-left',
-      },
-      {
-        label: 'News Sentiment',
-        tag: 'EXPLAINABLE AI',
-        metric: 'Real-Time Classifier',
-        accent: '#202020',
-        position: 'bottom-left',
-      },
-      {
-        label: 'Drift Guard',
-        tag: 'OBSERVABILITY',
-        metric: 'Auto Retrain Loop',
-        accent: '#181818',
-        position: 'mid-right',
-      },
-      {
-        label: 'NLP Preprocess',
-        tag: 'PRODIGY INFOTECH',
-        metric: 'KPI Benchmarked',
-        accent: '#262626',
-        position: 'bottom-center',
-      },
-    ],
-  },
+export const TECH_STACK_STRIP = [
+  'Python',
+  'SQL',
+  'TensorFlow',
+  'Scikit-learn',
+  'NLP',
+  'LLMs',
+  'RAG',
+  'LangChain',
+  'FastAPI',
+  'PostgreSQL',
+  'FAISS',
+  'Docker',
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'resume-ai',
-    title: 'AI RESUME INTELLIGENCE',
-    subtitle: 'ATS Scoring & Semantic Matching Platform',
-    description:
-      'End-to-end AI platform with ATS scoring, semantic resume-to-JD matching, skill gap analysis, and tailored AI interview question generation.',
-    categories: ['FULL-STACK AI', 'FASTAPI', 'LLMS'],
-    tags: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'Sentence Transformers'],
-    accent: '#FF4D1A',
-    accentSecondary: '#FF9A5C',
-    layout: 'wide-left',
-    mockupType: 'resume',
-    metric: '94% Match Precision',
-    liveUrl: 'https://ai-resume-intelligence.vercel.app/',
-    githubUrl: 'https://github.com/MuhammadHaseeb54/AI-Resume-Intelligence',
-    caseStudy: {
-      problem:
-        'Traditional keyword-based ATS screeners miss qualified candidates who describe relevant experience using different terminology, while giving zero actionable feedback.',
-      architecture: [
-        'React UI',
-        'FastAPI Async API',
-        'Sentence Transformers',
-        'Cosine Similarity + Skill Parser',
-        'PostgreSQL Store',
-      ],
-      decisions: [
-        'Replaced brittle regex keyword matching with dense Sentence Transformer embeddings to capture semantic skill equivalence.',
-        'Cached normalized job description embeddings in PostgreSQL to avoid redundant inference calls on repeated evaluations.',
-        'Structured LLM prompt templates with JSON schema validation to output deterministic skill gaps and tailored interview prompts.',
-      ],
-      impactStats: [
-        { label: 'MATCH PRECISION', value: '94%' },
-        { label: 'AVG EVALUATION TIME', value: '< 1.4s' },
-        { label: 'OUTPUTS PER SCAN', value: 'Score + Gaps + Qs' },
-      ],
-    },
+    slug: 'shopora-ai',
+    name: 'Shopora AI',
+    category: 'RAG & E-Commerce AI',
+    shortDescription:
+      'An AI-powered e-commerce application using retrieval-augmented generation, vector retrieval, and context-aware product recommendations.',
+    overview:
+      'Shopora AI brings retrieval-augmented generation to online shopping, enabling natural-language product discovery and context-aware recommendations grounded in structured catalog data.',
+    problemStatement:
+      'Conventional keyword search struggles with conversational shopping intent and nuanced product queries, leading to irrelevant search results and poor discovery.',
+    proposedSolution:
+      'Combine Sentence Transformer embeddings, vector retrieval, and a FastAPI + PostgreSQL backend with a React interface to retrieve relevant products and generate context-aware recommendations.',
+    keyFeatures: [
+      'Retrieval-augmented product search driven by semantic vector similarity',
+      'Context-aware product recommendations tailored to user queries',
+      'Sentence Transformers embedding pipeline integrated with FastAPI',
+      'PostgreSQL catalog storage paired with a responsive React storefront',
+    ],
+    technologies: ['RAG', 'FastAPI', 'React', 'PostgreSQL', 'Sentence Transformers'],
+    workflow: [
+      'React Storefront Query',
+      'FastAPI Backend',
+      'Sentence Transformers',
+      'Vector Retrieval & PostgreSQL',
+      'Context-Aware Recommendations',
+    ],
+    liveDemoUrl: 'https://shopora-ai-nine.vercel.app/',
+    screenshot: '/images/projects/shopora-ai.jpg',
+    accentFrom: 'from-violet-500/20',
+    accentTo: 'to-cyan-500/20',
+    featuredSpan: 'wide',
   },
   {
-    id: 'sales-ai',
-    title: 'AI SALES ASSISTANT',
-    subtitle: 'Autonomous Lead Qualification Agent',
-    description:
-      'Conversational AI sales agent that qualifies leads in real time, recommends products, and automates high-conversion customer responses.',
-    categories: ['CONVERSATIONAL AI', 'OPENAI'],
-    tags: ['FastAPI', 'OpenAI API', 'React', 'PostgreSQL'],
-    accent: '#E85D26',
-    accentSecondary: '#FFB347',
-    layout: 'compact-right',
-    mockupType: 'sales',
-    metric: '3.2× Faster Lead Qual',
-    liveUrl: 'https://ai-sales-assistant.vercel.app/',
-    githubUrl: 'https://github.com/MuhammadHaseeb54/AI-Sales-Assistant',
-    caseStudy: {
-      problem:
-        'Inbound leads drop off when sales reps take hours to answer routine product fit, pricing, and timeline questions.',
-      architecture: [
-        'React Chat Client',
-        'FastAPI Session Router',
-        'OpenAI Function Calling',
-        'Lead Scoring Rules Engine',
-        'PostgreSQL CRM Log',
-      ],
-      decisions: [
-        'Implemented stateful multi-turn conversation memory persisted in PostgreSQL so leads can resume sessions cleanly.',
-        'Added structured tool-calling guardrails to extract budget, use-case, and urgency without hallucinating unsupported pricing.',
-        'Streamed assistant tokens over async FastAPI endpoints to keep first-token latency snappy.',
-      ],
-      impactStats: [
-        { label: 'QUALIFICATION SPEED', value: '3.2× Faster' },
-        { label: 'COVERAGE', value: '24/7 Live' },
-        { label: 'LEAD CAPTURE', value: 'Structured DB' },
-      ],
-    },
+    slug: 'resumind-ai',
+    name: 'ResuMind AI',
+    category: 'Semantic Recruitment AI',
+    shortDescription:
+      'An AI-powered recruitment platform that matches resumes with job descriptions using semantic search and explainable ATS-style scoring.',
+    overview:
+      'ResuMind AI helps evaluate candidate-role alignment by moving beyond exact keyword overlap to semantic matching and transparent ATS-style scoring.',
+    problemStatement:
+      'Keyword-only resume screeners overlook strong candidates who phrase equivalent skills differently, while offering little clarity into how match scores are computed.',
+    proposedSolution:
+      'Use Sentence Transformers with FAISS vector indexing, a RAG pipeline, FastAPI services, and PostgreSQL storage to semantically match resumes against job descriptions with explainable scoring.',
+    keyFeatures: [
+      'Semantic resume-to-job-description matching using Sentence Transformers',
+      'Fast vector similarity search powered by FAISS',
+      'Explainable ATS-style scoring to clarify alignment and gaps',
+      'FastAPI and PostgreSQL architecture for reliable recruitment workflows',
+    ],
+    technologies: ['RAG', 'FastAPI', 'Sentence Transformers', 'FAISS', 'PostgreSQL'],
+    workflow: [
+      'Resume & JD Input',
+      'FastAPI Processing',
+      'Sentence Transformers',
+      'FAISS Semantic Search',
+      'Explainable ATS Scoring',
+    ],
+    liveDemoUrl: 'https://ai-resume-intelligence-platform-navy.vercel.app/',
+    screenshot: '/images/projects/resumind-ai.jpg',
+    accentFrom: 'from-blue-500/20',
+    accentTo: 'to-indigo-500/20',
   },
   {
-    id: 'rag-ecommerce',
-    title: 'RAG E-COMMERCE',
-    subtitle: 'Semantic Search & Context-Aware Shopping Assistant',
-    description:
-      'High-accuracy Retrieval-Augmented Generation engine for e-commerce powered by FAISS vector embeddings, LangChain, and FastAPI.',
-    categories: ['RAG PIPELINE', 'FAISS', 'LANGCHAIN'],
-    tags: ['Python', 'LangChain', 'FAISS', 'FastAPI', 'React'],
-    accent: '#C97B4B',
-    accentSecondary: '#3E2723',
-    layout: 'full-offset',
-    mockupType: 'rag',
-    metric: 'Sub-200ms Vector Search',
-    liveUrl: 'https://rag-e-commerce-intelligence.vercel.app/',
-    githubUrl: 'https://github.com/MuhammadHaseeb54/RAG-E-Commerce-Intelligence',
-    caseStudy: {
-      problem:
-        'Standard e-commerce search bars fail on intent-driven queries like "lightweight laptop under $900 for ML coding" and return zero or irrelevant items.',
-      architecture: [
-        'React Storefront',
-        'FastAPI Query Gateway',
-        'LangChain Retriever',
-        'FAISS Vector Index',
-        'Grounded LLM Synthesizer',
-      ],
-      decisions: [
-        'Chose FAISS in-memory flat/IVF indexing for sub-200ms semantic retrieval without external vector DB network overhead.',
-        'Enriched product embeddings with structured attributes (category, specs, price tier) to reduce irrelevant semantic neighbors.',
-        'Enforced strict citation grounding so the assistant only recommends SKUs present in the retrieved top-k context.',
-      ],
-      impactStats: [
-        { label: 'VECTOR LATENCY', value: '< 200ms' },
-        { label: 'TOP-5 RECALL', value: '97.8%' },
-        { label: 'CATALOG GROUNDING', value: '100% Verified' },
-      ],
-    },
+    slug: 'enterprise-erp',
+    name: 'Enterprise ERP Management System',
+    category: 'Full-Stack Enterprise Platform',
+    shortDescription:
+      'A full-stack ERP platform for managing attendance, marks, examinations, academic activities, and role-based workflows.',
+    overview:
+      'A structured full-stack ERP system designed to centralize institutional operations—from attendance and examination records to academic scheduling and role-based access control.',
+    problemStatement:
+      'Academic institutions often rely on fragmented spreadsheets and disconnected tools for attendance, grading, examinations, and administrative approvals.',
+    proposedSolution:
+      'Build a modular TypeScript web platform with Next.js on the frontend, NestJS on the backend, Prisma ORM over PostgreSQL, and JWT authentication for secure role-based workflows.',
+    keyFeatures: [
+      'Attendance tracking, marks entry, and examination management modules',
+      'Academic activity coordination across institutional roles',
+      'JWT-secured authentication and role-based access workflows',
+      'End-to-end TypeScript stack with Next.js, NestJS, Prisma, and PostgreSQL',
+    ],
+    technologies: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'JWT'],
+    workflow: [
+      'Next.js Role Dashboards',
+      'JWT Auth Guard',
+      'NestJS Modular API',
+      'Prisma ORM',
+      'PostgreSQL Database',
+    ],
+    liveDemoUrl: 'https://enterprise-erp-frontend.vercel.app/auth/login',
+    screenshot: '/images/projects/enterprise-erp.jpg',
+    accentFrom: 'from-cyan-500/20',
+    accentTo: 'to-blue-600/20',
   },
   {
-    id: 'erp-management',
-    title: 'ENTERPRISE ERP',
-    subtitle: 'Inventory, Workforce & Workflow Analytics Suite',
-    description:
-      'Full-stack enterprise ERP featuring employee management, real-time inventory tracking, executive analytics dashboards, and workflow automation.',
-    categories: ['FULL-STACK', 'NEXT.JS', 'NESTJS'],
-    tags: ['Next.js', 'NestJS', 'PostgreSQL', 'TypeScript'],
-    accent: '#FF3B30',
-    accentSecondary: '#1C1C1E',
-    layout: 'wide-center',
-    mockupType: 'erp',
-    metric: '10× Workflow Throughput',
-    liveUrl: 'https://enterprise-erp-demo.vercel.app/',
-    githubUrl: 'https://github.com/MuhammadHaseeb54/Enterprise-ERP',
-    caseStudy: {
-      problem:
-        'Mid-size teams juggle disconnected spreadsheets for HR, stock levels, and operational approvals, causing data sync errors and slow reporting.',
-      architecture: [
-        'Next.js App Router',
-        'NestJS Modular REST API',
-        'RBAC Auth Layer',
-        'PostgreSQL Relational Schema',
-        'Analytics Aggregator',
-      ],
-      decisions: [
-        'Architected NestJS with strict domain modules (HR, Inventory, Workflows) and end-to-end TypeScript DTO validation.',
-        'Normalized PostgreSQL transactional tables with indexed audit logs for consistent real-time stock updates.',
-        'Built responsive executive KPI dashboards in Next.js with optimized server/client data boundaries.',
-      ],
-      impactStats: [
-        { label: 'CORE MODULES', value: 'HR · Stock · BI' },
-        { label: 'TYPE SAFETY', value: '100% TS' },
-        { label: 'ARCHITECTURE', value: 'Modular RBAC' },
-      ],
-    },
+    slug: 'researchmind-ai',
+    name: 'ResearchMind AI',
+    category: 'NLP & Research Assistant',
+    shortDescription:
+      'An AI research assistant that processes academic papers and generates concise summaries.',
+    overview:
+      'ResearchMind AI streamlines academic literature review by transforming dense research papers into clear, digestible summaries through transformer-based NLP pipelines.',
+    problemStatement:
+      'Students, researchers, and engineers spend substantial time skimming lengthy academic papers to determine relevance and extract core takeaways.',
+    proposedSolution:
+      'Deploy a Hugging Face transformer summarization pipeline behind a FastAPI service to process academic text and produce concise, readable summaries.',
+    keyFeatures: [
+      'Automated academic paper ingestion and NLP preprocessing',
+      'Transformer-powered concise summary generation via Hugging Face',
+      'Clean FastAPI inference backend for responsive paper analysis',
+      'Focused reading workflow designed for quick literature triage',
+    ],
+    technologies: ['Transformers', 'NLP', 'FastAPI', 'Hugging Face'],
+    workflow: [
+      'Academic Paper Input',
+      'NLP Preprocessing',
+      'Hugging Face Transformers',
+      'FastAPI Inference',
+      'Concise Summary Output',
+    ],
+    liveDemoUrl: 'https://research-paper-sumerizar.vercel.app/',
+    screenshot: '/images/projects/researchmind-ai.jpg',
+    accentFrom: 'from-purple-500/20',
+    accentTo: 'to-fuchsia-500/20',
   },
   {
-    id: 'paper-summarizer',
-    title: 'PAPER SUMMARIZER',
-    subtitle: 'Transformer Academic Insight Extractor',
-    description:
-      'Transformer-powered research assistant that distills dense academic papers into structured findings, methodologies, and executive takeaways.',
-    categories: ['NLP', 'TRANSFORMERS'],
-    tags: ['Transformers', 'HuggingFace', 'FastAPI'],
-    accent: '#FF6A2B',
-    accentSecondary: '#1E1E1E',
-    layout: 'compact-left',
-    mockupType: 'paper',
-    metric: '85% Reading Time Saved',
-    liveUrl: 'https://research-paper-summarizer.vercel.app/',
-    githubUrl: 'https://github.com/MuhammadHaseeb54/Research-Paper-Summarizer',
-    caseStudy: {
-      problem:
-        'Researchers and engineers spend hours skimming 15–30 page PDFs just to extract the core hypothesis, dataset, methodology, and results.',
-      architecture: [
-        'PDF / Text Ingestor',
-        'Section-Aware Chunker',
-        'HuggingFace Transformer Pipeline',
-        'FastAPI Inference Service',
-        'Structured Summary View',
-      ],
-      decisions: [
-        'Implemented section-aware chunking with overlap to respect Transformer token limits without losing cross-section context.',
-        'Separated extractive key-finding highlights from abstractive summaries for higher factual reliability.',
-        'Exposed clean REST endpoints via FastAPI for rapid paper upload and structured JSON rendering.',
-      ],
-      impactStats: [
-        { label: 'TIME SAVED', value: '85%' },
-        { label: 'ENGINE', value: 'HuggingFace' },
-        { label: 'OUTPUT', value: 'Structured Brief' },
-      ],
-    },
+    slug: 'nexlead-ai',
+    name: 'NexLead AI',
+    category: 'AI Sales Lead Intelligence',
+    shortDescription:
+      'An AI-powered sales lead intelligence system that classifies leads into Hot, Warm, and Cold categories using explainable scoring and generates personalized sales messages.',
+    overview:
+      'NexLead AI combines transparent rule-based lead scoring with LLaMA generation via Groq API to help sales teams prioritize prospects and craft tailored outreach.',
+    problemStatement:
+      'Sales teams waste effort on unqualified prospects and generic outreach when lead prioritization lacks clear criteria and personalized messaging takes too long to write.',
+    proposedSolution:
+      'Pair a deterministic rule-based reasoning engine for explainable Hot/Warm/Cold classification with LLaMA on Groq API for personalized outreach generation, backed by FastAPI and SQLite.',
+    keyFeatures: [
+      'Explainable Hot, Warm, and Cold lead classification via rule-based reasoning',
+      'Personalized sales message generation powered by LLaMA and Groq API',
+      'Lightweight, fast backend architecture using FastAPI and SQLite',
+      'Structured scoring rationale alongside generated outreach copy',
+    ],
+    technologies: ['FastAPI', 'SQLite', 'Rule-Based Reasoning Engine', 'LLaMA', 'Groq API'],
+    workflow: [
+      'Lead Profile Input',
+      'Rule-Based Reasoning Engine',
+      'Hot / Warm / Cold Classification',
+      'LLaMA via Groq API',
+      'Personalized Outreach Message',
+    ],
+    liveDemoUrl: 'https://nexlead-ai-frontend.vercel.app/',
+    screenshot: '/images/projects/nexlead-ai.jpg',
+    accentFrom: 'from-sky-500/20',
+    accentTo: 'to-violet-500/20',
   },
   {
-    id: 'news-sentiment',
-    title: 'NEWS SENTIMENT AI',
-    subtitle: 'Real-Time Explainable News Classifier',
-    description:
-      'Real-time news sentiment classification engine with explainable AI attributions, live analytics dashboard, and Generative AI market summaries.',
-    categories: ['EXPLAINABLE AI', 'ML', 'GENAI'],
-    tags: ['Flask', 'Scikit-learn', 'Generative AI'],
-    accent: '#38BDF8',
-    accentSecondary: '#0F172A',
-    layout: 'wide-right',
-    mockupType: 'sentiment',
-    metric: 'Live Multi-Source Feed',
-    githubUrl: 'https://github.com/MuhammadHaseeb54/News-Sentiment-Analysis',
-    caseStudy: {
-      problem:
-        'Black-box sentiment scores tell analysts *what* a headline scored without explaining *which* tokens drove the classification.',
-      architecture: [
-        'Live News Feed Collector',
-        'NLP Preprocessing Pipeline',
-        'Scikit-learn Classifier',
-        'Explainability Attribution Layer',
-        'Flask + GenAI Brief UI',
-      ],
-      decisions: [
-        'Paired classical Scikit-learn TF-IDF classification with token-level feature importance for transparent, explainable predictions.',
-        'Layered a Generative AI executive briefing module to synthesize sentiment trends across multiple live headlines.',
-        'Benchmarked model precision/recall across curated news splits to reduce neutral-class ambiguity.',
-      ],
-      impactStats: [
-        { label: 'EXPLAINABILITY', value: 'Token Weights' },
-        { label: 'PIPELINE', value: 'Real-Time NLP' },
-        { label: 'SYNTHESIS', value: 'GenAI Briefs' },
-      ],
-    },
+    slug: 'hirevision-ai',
+    name: 'HireVision AI',
+    category: 'Multimodal Interview AI',
+    shortDescription:
+      'An automated voice and video interview platform designed to evaluate candidate responses, support interview integrity, and generate structured HR reports.',
+    overview:
+      'HireVision AI brings together speech processing, NLP, machine learning, and computer vision to support structured automated voice and video candidate evaluations.',
+    problemStatement:
+      'Early-stage candidate screening across large applicant pools is time-intensive and often inconsistent across interviewers.',
+    proposedSolution:
+      'Integrate FastAPI with speech processing, NLP evaluation models, computer vision integrity checks, and HRMS/ATS API connectors to produce consistent, structured HR reports.',
+    keyFeatures: [
+      'Automated voice and video interview flow with candidate response evaluation',
+      'Speech processing and NLP pipeline for analyzing spoken answers',
+      'Computer vision support for interview integrity monitoring',
+      'Structured HR report generation designed for HRMS/ATS API integration',
+    ],
+    technologies: [
+      'FastAPI',
+      'NLP',
+      'Machine Learning',
+      'Computer Vision',
+      'Speech Processing',
+      'HRMS/ATS APIs',
+    ],
+    workflow: [
+      'Voice & Video Interview',
+      'Speech Processing & CV Analysis',
+      'NLP & ML Evaluation',
+      'FastAPI Orchestration',
+      'Structured HR Report / ATS API',
+    ],
+    screenshot: '/images/projects/hirevision-ai.jpg',
+    accentFrom: 'from-indigo-500/20',
+    accentTo: 'to-cyan-500/20',
+    featuredSpan: 'wide',
   },
 ];
 
-export const ABOUT_SKILLS = [
-  'PYTHON',
-  'RAG & LLMS',
-  'FASTAPI',
-  'NEXT.JS',
-  'LANGCHAIN',
-  'FAISS',
-  'TENSORFLOW',
-  'DOCKER',
-];
-
-export const METRICS = [
+export const ADDITIONAL_LIVE_DEMOS: AdditionalLiveDemo[] = [
   {
-    label: 'INFERENCE LATENCY REDUCTION',
-    value: 40,
-    suffix: '%',
+    name: 'DailyPilot AI',
+    liveDemoUrl: 'https://dailypilot-ai-frontend.vercel.app/',
+    tag: 'Live Demo',
   },
   {
-    label: 'CONCURRENT API SCALING',
-    value: 10,
-    suffix: '×',
-  },
-  {
-    label: 'PRODUCTION AI & WEB BUILDS',
-    value: 6,
-    suffix: '+',
+    name: 'SmartStudy AI',
+    liveDemoUrl: 'https://smart-study-ai-coral.vercel.app/',
+    tag: 'Live Demo',
   },
 ];
 
-export const TRUSTED_LOGOS = [
-  'DEVELOPERHUB',
-  'PRODIGY INFOTECH',
-  'SUPERIOR UNI',
-  'GOOGLE ML',
-  'HUAWEI ICT',
-  'FASTAPI',
-  'LANGCHAIN',
-  'NEXT.JS',
-];
-
-export const AWARDS: AwardItem[] = [
+export const EXPERIENCE: ExperienceItem[] = [
   {
-    org: 'GOOGLE',
-    title: 'ML CRASH COURSE & TENSORFLOW',
-    category: 'Verified',
-    highlight: 'Deep Learning · Neural Networks · Production ML Foundations',
-    gradient: 'linear-gradient(135deg, #FF4D1A 0%, #992200 50%, #1A1A1A 100%)',
-  },
-  {
-    org: 'HUAWEI',
-    title: 'HUAWEI ICT COMPETITION',
-    category: 'Participant',
-    highlight: 'Tech Titan Trivia · AI & Cloud Computing Track',
-    gradient: 'linear-gradient(135deg, #D97706 0%, #7C2D12 50%, #141414 100%)',
-  },
-  {
-    org: 'DEVELOPERHUB',
-    title: '40% LATENCY OPTIMIZATION',
-    category: 'Production',
-    highlight: '10× Concurrent API Throughput & Automated Drift Monitoring',
-    gradient: 'linear-gradient(135deg, #EA580C 0%, #431407 50%, #121212 100%)',
-  },
-  {
-    org: 'SPECIALIZATION',
-    title: 'PYTHON & SQL CERTIFICATIONS',
-    category: 'Verified',
-    highlight: 'Data Engineering · Relational Modeling · Algorithmic Problem Solving',
-    gradient: 'linear-gradient(135deg, #334155 0%, #0F172A 60%, #18181B 100%)',
-  },
-  {
-    org: 'SUPERIOR UNI',
-    title: 'BS ARTIFICIAL INTELLIGENCE',
-    category: '2023 – Now',
-    highlight: 'Undergraduate Specialization in Machine Learning, NLP & Vision',
-    gradient: 'linear-gradient(135deg, #FF5722 0%, #3F1D14 55%, #111111 100%)',
-  },
-];
-
-export const TIMELINE_COLUMNS: TimelineColumn[] = [
-  {
-    period: '2023 – PRESENT',
-    items: [
-      {
-        role: 'BS ARTIFICIAL INTELLIGENCE',
-        org: 'Superior University, Lahore',
-      },
-      {
-        role: 'ML & TENSORFLOW CERTIFIED',
-        org: 'Google Verified Program',
-      },
-      {
-        role: 'HUAWEI ICT COMPETITION',
-        org: 'Tech Titan Trivia Participant',
-      },
+    role: 'AI/ML Engineer',
+    company: 'Developer Hub Corporation',
+    period: 'May 2025 – August 2025',
+    type: 'Industry Experience',
+    summary:
+      'Built applied machine learning predictive models and LLM-powered healthcare chatbot solutions with end-to-end data analysis.',
+    highlights: [
+      'Developed machine learning solutions involving stock prices, heart disease risk, and house price prediction.',
+      'Built LLM-based health and mental-health chatbot applications using prompt engineering and Hugging Face fine-tuning.',
+      'Performed EDA, feature engineering, model evaluation, and data visualization using Python libraries.',
     ],
   },
   {
-    period: 'FEB 2025 – APR 2025',
-    items: [
-      {
-        role: 'DATA SCIENCE INTERN',
-        org: 'Prodigy InfoTech',
-      },
-      {
-        role: 'NLP PREPROCESSING PIPELINES',
-        org: 'Text Classification & Sentiment Analysis',
-      },
-      {
-        role: 'KPI MODEL BENCHMARKING',
-        org: 'Exploratory Data Analysis & Insights',
-      },
-      {
-        role: 'STAKEHOLDER VISUALIZATIONS',
-        org: 'Executive Data Storytelling',
-      },
-    ],
-  },
-  {
-    period: 'MAY 2025 – NOW',
-    items: [
-      {
-        role: 'AI / ML ENGINEER',
-        org: 'DeveloperHub Corporation',
-      },
-      {
-        role: 'PRODUCTION ML PIPELINES',
-        org: '40% Latency Cut · 10× API Scaling',
-      },
-      {
-        role: 'FULL-STACK AI ARCHITECT',
-        org: 'RAG, LLM Agents, FastAPI & Next.js',
-      },
+    role: 'Data Science Intern',
+    company: 'Prodigy InfoTech',
+    period: 'February 2025 – April 2025',
+    type: 'Internship',
+    summary:
+      'Delivered supervised ML, customer segmentation, and computer vision recognition projects across real-world datasets.',
+    highlights: [
+      'Developed house-price prediction and retail customer segmentation projects.',
+      'Implemented image classification and hand gesture recognition tasks.',
+      'Worked on food recognition and calorie estimation using computer vision.',
     ],
   },
 ];
 
-// Authentic, verifiable engineering impact cards (zero fabricated anonymous testimonials)
-export const IMPACT_HIGHLIGHTS: ImpactHighlightItem[] = [
+export const EDUCATION: EducationItem = {
+  degree: 'BS Artificial Intelligence',
+  institution: 'Superior University Lahore',
+  location: 'Lahore, Pakistan',
+  period: '2023 – Present',
+  cgpa: '3.72',
+  focusAreas: [
+    'Machine Learning & Deep Learning',
+    'Natural Language Processing & LLMs',
+    'Computer Vision & Applied AI Systems',
+    'Data Structures, Databases & Software Engineering',
+  ],
+};
+
+export const CERTIFICATIONS: CertificationItem[] = [
   {
-    quote:
-      'ENGINEERED END-TO-END PRODUCTION ML PIPELINES THAT CUT INFERENCE LATENCY BY 40% AND SCALED API CONCURRENCY BY 10×.',
-    metricBadge: '-40% LATENCY · 10× SCALE',
-    context: 'Production ML Engineering',
-    organization: 'DeveloperHub Corp',
+    title: 'Agentic AI and LLM',
+    issuer: 'NVIDIA',
+    year: '2026',
+  },
+  {
+    title: 'Google Machine Learning Crash Course',
+    issuer: 'Google',
     year: '2025',
-    initials: 'DH',
-    side: 'right',
   },
   {
-    quote:
-      'IMPLEMENTED MODEL DRIFT MONITORING AND AUTOMATED RETRAINING STRATEGIES TO SUSTAIN PREDICTION ACCURACY IN PRODUCTION.',
-    metricBadge: 'DRIFT OBSERVABILITY',
-    context: 'MLOps & Reliability',
-    organization: 'DeveloperHub Corp',
+    title: 'SQL Certification Course',
+    issuer: 'EC-Council',
     year: '2025',
-    initials: 'ML',
-    side: 'left',
   },
   {
-    quote:
-      'BUILT NLP PREPROCESSING PIPELINES FOR TEXT CLASSIFICATION & SENTIMENT ANALYSIS, BENCHMARKING ML MODELS AGAINST BUSINESS KPIS.',
-    metricBadge: 'NLP + KPI BENCHMARKS',
-    context: 'Data Science Internship',
-    organization: 'Prodigy InfoTech',
+    title: 'Python Programming Certification',
+    issuer: 'Coursera',
+    year: '2024',
+  },
+];
+
+export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    title: 'GIU NextGen Competition',
+    year: '2026',
+  },
+  {
+    title: 'Huawei ICT Competition',
     year: '2025',
-    initials: 'PI',
-    side: 'right',
   },
   {
-    quote:
-      'SHIPPED 6+ FULL-STACK AI PRODUCTS SPANNING FAISS RAG SEARCH, ATS SEMANTIC MATCHING, SALES AGENTS, AND ENTERPRISE ERP.',
-    metricBadge: '6+ DEPLOYED BUILDS',
-    context: 'Open-Source & Live Demos',
-    organization: 'GitHub · Vercel',
-    year: '2025–26',
-    initials: 'AI',
-    side: 'left',
+    title: 'Tech Titan Trivia Competition',
+    year: '2024',
   },
 ];
 
-export const ENGINEERING_PROCESS: ProcessPillar[] = [
+export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    step: '01 / SYSTEM DESIGN',
-    name: 'ARCHITECTURE & RAG',
-    headline: 'Grounded',
-    subtitle: 'Designing retrieval and LLM architectures that avoid hallucinations before writing code.',
-    features: [
-      'Chunking & Embedding Strategy (FAISS / Vector DB)',
-      'Hybrid Retrieval & Strict Citation Prompts',
-      'Schema-Validated Tool & Agent Workflows',
-      'Latency & Token Budget Modeling',
-      'Clear Trade-off & Architecture Docs',
-    ],
+    title: 'Programming',
+    description: 'Core languages for machine learning workflows, backend APIs, and relational queries.',
+    items: ['Python', 'SQL'],
   },
   {
-    step: '02 / PRODUCTION CODE',
-    name: 'FASTAPI + NEXT.JS',
-    headline: '10× Scale',
-    subtitle: 'Building clean, async AI backends paired with responsive TypeScript web interfaces.',
-    features: [
-      'Async FastAPI / NestJS Microservices',
-      '40% Inference Optimization & Caching',
-      'PostgreSQL Relational + Vector Schemas',
-      'Next.js & React Real-Time UIs',
-      'Clean Modular GitHub Repositories',
-    ],
+    title: 'AI & Generative AI',
+    description: 'Applied NLP, retrieval-augmented generation, language models, and classical ML.',
+    items: ['NLP', 'Generative AI', 'LLMs', 'RAG', 'Scikit-learn'],
   },
   {
-    step: '03 / RELIABILITY',
-    name: 'EVALS, DRIFT & DEPLOY',
-    headline: 'Ship-Ready',
-    subtitle: 'Ensuring models stay accurate, observable, and fast well after initial launch.',
-    features: [
-      'Automated Evaluation & KPI Benchmarks',
-      'Model Drift Monitoring & Retrain Loops',
-      'Explainable AI Attribution Dashboards',
-      'Dockerized CI/CD Cloud Deployments',
-      'Direct Async Engineering Communication',
-    ],
+    title: 'Data Analysis',
+    description: 'Exploratory analysis, numerical computing, feature engineering, and visualization.',
+    items: ['Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+  },
+  {
+    title: 'Frameworks & APIs',
+    description: 'Production-focused Python API development and service integration.',
+    items: ['FastAPI', 'Flask', 'REST APIs'],
+  },
+  {
+    title: 'Databases',
+    description: 'Relational data modeling alongside high-speed semantic vector retrieval.',
+    items: ['PostgreSQL', 'MySQL', 'FAISS', 'Vector Databases'],
+  },
+  {
+    title: 'Tools',
+    description: 'Containerization, version control, experimentation, and daily development workflow.',
+    items: ['Docker', 'Git', 'Jupyter Notebook', 'VS Code'],
   },
 ];
 
-export const FREELANCE_TIERS: PricingTier[] = [
-  {
-    name: 'AI MVP SPRINT',
-    subtitle: 'Ideal for startups validating a RAG prototype, LLM agent, or smart automation fast.',
-    price: '$499',
-    cadence: 'FIXED SPRINT · 1–2 WEEKS',
-    features: [
-      'Custom RAG or LLM Prototype',
-      'FastAPI Backend Integration',
-      '2 Architecture Revisions',
-      'Clean GitHub Repository',
-      'Live Vercel / Cloud Deployment',
-    ],
-  },
-  {
-    name: 'PRODUCTION AI APP',
-    subtitle: 'Built for growing teams shipping a full-stack AI product with scalable APIs.',
-    price: '$899',
-    cadence: 'END-TO-END BUILD',
-    features: [
-      'Full-Stack Next.js + FastAPI App',
-      'FAISS / PostgreSQL Vector Setup',
-      'Latency & Prompt Optimization',
-      'Evaluation & Guardrail Suite',
-      'Dockerized Cloud Deployment',
-    ],
-  },
-  {
-    name: 'DEDICATED AI PARTNER',
-    subtitle: 'Ongoing AI/ML engineering, custom pipelines, and priority optimization support.',
-    price: '$1,299',
-    cadence: 'PER MONTH · PAUSE ANYTIME',
-    features: [
-      'Multi-Agent & Custom RAG Systems',
-      '10× Concurrent API Scaling',
-      'Drift Monitoring & Telemetry',
-      'Full Source Ownership & Docs',
-      'Priority Async & Call Support',
-    ],
-  },
-];
-
-export const FAQS: FaqItem[] = [
-  {
-    number: '1',
-    question: 'WHAT DO I NEED TO GET STARTED?',
-    answer:
-      'Simply share your project goals, target users, and any existing data sources or APIs. I will map out the AI architecture, tech stack, and delivery milestones before writing a single line of code.',
-  },
-  {
-    number: '2',
-    question: 'WHAT KIND OF AI SYSTEMS DO YOU BUILD?',
-    answer:
-      'I build production-grade RAG pipelines (LangChain, FAISS), autonomous LLM agents, semantic search engines, NLP classifiers, and full-stack AI web applications powered by FastAPI, React, Next.js, and PostgreSQL.',
-  },
-  {
-    number: '3',
-    question: 'HOW DO YOU PREVENT LLM HALLUCINATIONS & HIGH LATENCY?',
-    answer:
-      'Every RAG pipeline uses grounded chunking, hybrid retrieval, strict citation prompts, and automated evaluation suites. On the backend, async FastAPI workers and optimized inference cut latency by up to 40%.',
-  },
-  {
-    number: '4',
-    question: 'DO YOU HANDLE BOTH BACKEND AI AND FRONTEND UI?',
-    answer:
-      'Yes — I deliver complete end-to-end products: from model selection, embeddings, and FastAPI/NestJS APIs to responsive, animated React/Next.js frontends and Dockerized cloud deployments.',
-  },
-  {
-    number: '5',
-    question: 'ARE YOU AVAILABLE FOR FULL-TIME OR FREELANCE ROLES?',
-    answer:
-      'Yes! I am currently open to full-time AI/ML Engineering roles, remote product teams, and high-impact freelance sprints worldwide, with NDA readiness and reliable on-time delivery.',
-  },
-];
-
-// Grounded Knowledge Base for the "Ask Haseeb AI" live RAG demo
 export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
   {
-    id: 'bio',
-    source: 'Profile & Summary',
-    keywords: ['who', 'haseeb', 'about', 'background', 'location', 'lahore', 'pakistan', 'role', 'introduce'],
+    id: 'identity',
+    source: 'Profile',
+    keywords: ['who', 'haseeb', 'about', 'background', 'location', 'pakistan', 'role', 'introduce'],
     content:
-      'Muhammad Haseeb is an AI / Machine Learning Engineer and Full-Stack Developer based in Lahore, Pakistan (working worldwide). He specializes in building production-grade RAG systems, LLM agents, FastAPI backends, and React/Next.js AI products.',
+      'Muhammad Haseeb (brand: HASEEB.AI) is an AI / Machine Learning Engineer based in Pakistan. His professional focus covers Artificial Intelligence, Machine Learning, Generative AI, LLMs, RAG, NLP, and AI-powered applications.',
   },
   {
-    id: 'developerhub',
-    source: 'DeveloperHub Experience',
-    keywords: ['experience', 'developerhub', 'latency', '40%', '10x', 'scale', 'concurrency', 'drift', 'work', 'job'],
+    id: 'experience-devhub',
+    source: 'Experience — Developer Hub Corporation',
+    keywords: ['experience', 'developer hub', 'chatbot', 'health', 'stock', 'heart', 'house', 'eda', 'hugging face', 'fine-tuning'],
     content:
-      'At DeveloperHub Corporation (AI / ML Engineer, May 2025 – Aug 2025), Muhammad Haseeb designed and deployed end-to-end ML pipelines for production workloads, optimized inference to cut latency by 40%, scaled APIs for 10× concurrent requests, and reduced model drift through monitoring and retraining strategies.',
+      'As an AI/ML Engineer at Developer Hub Corporation (May 2025 – August 2025), Muhammad Haseeb developed machine learning solutions for stock prices, heart disease risk, and house price prediction; built LLM-based health and mental-health chatbots using prompt engineering and Hugging Face fine-tuning; and performed EDA, feature engineering, model evaluation, and visualization in Python.',
   },
   {
-    id: 'prodigy',
-    source: 'Prodigy InfoTech Internship',
-    keywords: ['prodigy', 'intern', 'internship', 'nlp', 'data science', 'eda', 'sentiment', 'kpi'],
+    id: 'experience-prodigy',
+    source: 'Experience — Prodigy InfoTech',
+    keywords: ['prodigy', 'intern', 'internship', 'segmentation', 'gesture', 'food', 'calorie', 'computer vision', 'image'],
     content:
-      'At Prodigy InfoTech (Data Science Intern, Feb 2025 – Apr 2025), Haseeb built NLP preprocessing pipelines for text classification and sentiment analysis, ran exploratory data analysis, benchmarked ML models against business KPIs, and built stakeholder visualizations.',
+      'As a Data Science Intern at Prodigy InfoTech (February 2025 – April 2025), he developed house-price prediction and retail customer segmentation projects, implemented image classification and hand gesture recognition tasks, and worked on food recognition and calorie estimation using computer vision.',
   },
   {
-    id: 'rag-architecture',
-    source: 'RAG & LLM Architecture',
-    keywords: ['rag', 'faiss', 'langchain', 'hallucination', 'vector', 'embeddings', 'semantic', 'search', 'ecommerce'],
+    id: 'projects-rag',
+    source: 'Projects — Shopora AI & ResuMind AI',
+    keywords: ['shopora', 'resumind', 'rag', 'ecommerce', 'resume', 'ats', 'faiss', 'sentence transformers', 'projects'],
     content:
-      'Haseeb builds low-hallucination RAG pipelines using LangChain, FAISS vector indexing, and FastAPI. In his RAG E-Commerce Intelligence project, he achieved sub-200ms semantic retrieval and 97.8% top-5 recall by enriching embeddings with structured product specs and enforcing strict top-k citation grounding.',
+      'Shopora AI (RAG, FastAPI, React, PostgreSQL, Sentence Transformers) is an AI e-commerce app with vector retrieval and context-aware recommendations (live at shopora-ai-nine.vercel.app). ResuMind AI (RAG, FastAPI, Sentence Transformers, FAISS, PostgreSQL) matches resumes with job descriptions using semantic search and explainable ATS-style scoring (live at ai-resume-intelligence-platform-navy.vercel.app).',
   },
   {
-    id: 'projects',
-    source: 'Featured AI Projects',
-    keywords: ['project', 'projects', 'built', 'resume', 'sales', 'erp', 'paper', 'summarizer', 'news', 'portfolio', 'github'],
+    id: 'projects-more',
+    source: 'Projects — ERP, ResearchMind, NexLead & HireVision',
+    keywords: ['erp', 'researchmind', 'nexlead', 'hirevision', 'llama', 'groq', 'nestjs', 'prisma', 'interview', 'paper', 'summary', 'sales'],
     content:
-      'Haseeb has shipped 6+ full-stack AI builds: (1) AI Resume Intelligence (ATS semantic matching with Sentence Transformers), (2) AI Sales Assistant (OpenAI lead-qualification agent), (3) RAG E-Commerce Intelligence (FAISS + LangChain), (4) Enterprise ERP Management (Next.js + NestJS + PostgreSQL), (5) Research Paper Summarizer (HuggingFace Transformers), and (6) News Sentiment Analysis (Explainable AI + Flask).',
-  },
-  {
-    id: 'stack',
-    source: 'Core Tech Stack',
-    keywords: ['stack', 'skills', 'tech', 'python', 'fastapi', 'react', 'next', 'typescript', 'postgres', 'docker', 'tensorflow'],
-    content:
-      'Core stack: Python (95% proficiency), Generative AI, RAG & LLMs, FastAPI, LangChain, FAISS, HuggingFace Transformers, TensorFlow, Scikit-Learn, React, Next.js, NestJS, TypeScript, PostgreSQL, and Docker.',
+      'Additional featured projects include Enterprise ERP Management System (Next.js, NestJS, TypeScript, PostgreSQL, Prisma, JWT), ResearchMind AI (Transformers, NLP, FastAPI, Hugging Face for academic paper summaries), NexLead AI (FastAPI, SQLite, Rule-Based Reasoning Engine, LLaMA, Groq API for Hot/Warm/Cold lead classification and personalized outreach), and HireVision AI (FastAPI, NLP, ML, Computer Vision, Speech Processing, HRMS/ATS APIs for automated voice/video interviews).',
   },
   {
     id: 'education',
     source: 'Education & Certifications',
-    keywords: ['education', 'degree', 'university', 'superior', 'certificate', 'certifications', 'google', 'huawei', 'award'],
+    keywords: ['education', 'degree', 'superior', 'cgpa', '3.72', 'certifications', 'nvidia', 'google', 'coursera', 'ec-council', 'achievements', 'huawei', 'giu'],
     content:
-      'Muhammad Haseeb is pursuing a BS in Artificial Intelligence at Superior University, Lahore (2023 – Present). His verified credentials include Google ML Crash Course & TensorFlow, Huawei ICT Competition (Tech Titan Trivia), and Python & SQL specializations.',
+      'Muhammad Haseeb is pursuing a BS Artificial Intelligence at Superior University Lahore (2023 – Present, CGPA: 3.72). Certifications: Agentic AI and LLM (NVIDIA, 2026), Google Machine Learning Crash Course (Google, 2025), SQL Certification Course (EC-Council, 2025), and Python Programming Certification (Coursera, 2024). Achievements: GIU NextGen Competition (2026), Huawei ICT Competition (2025), and Tech Titan Trivia Competition (2024).',
   },
   {
-    id: 'hiring',
-    source: 'Availability & Contact',
-    keywords: ['hire', 'available', 'contact', 'email', 'resume', 'cv', 'freelance', 'full-time', 'remote', 'nda', 'pricing'],
+    id: 'skills',
+    source: 'Technical Expertise',
+    keywords: ['skills', 'stack', 'python', 'sql', 'fastapi', 'flask', 'postgres', 'mysql', 'faiss', 'docker', 'pandas', 'numpy', 'tensorflow', 'langchain'],
     content:
-      'Haseeb is available for full-time AI/ML Engineering roles, remote product teams, and freelance AI sprints (starting at $499 for an AI MVP sprint), with NDA readiness. Reach him at muhammadhaseebedu4@gmail.com or download his resume directly from the portfolio.',
+      'Technical expertise: Programming (Python, SQL); AI & Generative AI (NLP, Generative AI, LLMs, RAG, Scikit-learn, plus TensorFlow & LangChain); Data Analysis (Pandas, NumPy, Matplotlib, Seaborn); Frameworks & APIs (FastAPI, Flask, REST APIs); Databases (PostgreSQL, MySQL, FAISS, Vector Databases); Tools (Docker, Git, Jupyter Notebook, VS Code).',
+  },
+  {
+    id: 'contact',
+    source: 'Contact & Links',
+    keywords: ['contact', 'hire', 'email', 'github', 'linkedin', 'cv', 'resume', 'reach'],
+    content:
+      'You can contact Muhammad Haseeb via the Contact page or at muhammadhaseebedu4@gmail.com. Verified links: GitHub (github.com/MuhammadHaseeb54), LinkedIn (linkedin.com/in/muhammad-haseeb54), and his downloadable CV directly on HASEEB.AI.',
   },
 ];
+
+export function getProjectBySlug(slug: string): ProjectItem | undefined {
+  return PROJECTS.find((p) => p.slug === slug);
+}
